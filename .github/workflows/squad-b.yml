@@ -1,0 +1,45 @@
+name: squad-b CI/CD
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'squads/squad-b/**'
+  pull_request:
+    paths:
+      - 'squads/squad-b/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm install
+        working-directory: squads/squad-b
+      - name: Test
+        run: npm test
+        working-directory: squads/squad-b
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    # Only deploy on push to main/master (not on PRs)
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy squad-b to server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ${{ secrets.SERVER_PATH }}/squads/squad-b
+            git pull origin main
+            npm install --production
+            # Restart process (adjust to your process manager)
+            pm2 restart squad-b || pm2 start index.js --name squad-b

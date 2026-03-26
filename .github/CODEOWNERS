@@ -1,0 +1,14 @@
+# CODEOWNERS
+# Each line is a pattern followed by one or more GitHub teams/users.
+# The last matching pattern takes precedence.
+
+# Global fallback
+* @org/platform
+
+# Squad-specific ownership
+squads/squad-a/ @org/squad-a
+squads/squad-b/ @org/squad-b
+
+# CI/CD and repo config — platform team owns these
+.github/ @org/platform
+squads/squad-c/ @org/squad-c

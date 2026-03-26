@@ -1,0 +1,16 @@
+{
+  "name": "monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company monorepo with squad-based structure",
+  "workspaces": [
+    "squads/*"
+  ],
+  "scripts": {
+    "create-squad": "node create_squad_git.js",
+    "create-squad:sync": "node create_squad_git.js --sync"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
